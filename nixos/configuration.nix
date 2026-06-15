@@ -1,62 +1,8 @@
-# Edit this configuration file to define what should be installed on your system. Help is available in the configuration.nix(5) man page, on 
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
-# NixOS-WSL specific options are documented on the NixOS-WSL repository: https://github.com/nix-community/NixOS-WSL
-
-{ config, lib, pkgs, ... }:
-
-  let
-    unstable = import <nixos-unstable> { config = { allowUnfree = true; }; };
-  in 
-{ imports = [
-    # include NixOS-WSL modules
-    <nixos-wsl/modules> ];
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-  wsl.enable = true; wsl.defaultUser = "jack";
-
-
-  #nixpkgs.config.allowUnfree = true;
-  environment.systemPackages = with pkgs; [ helix starship git unstable.claude-code nixd ripgrep direnv zsh oh-my-zsh fzf zoxide pay-respects
-  ];
-  programs.starship.enable = true;
-  programs.starship.settings = {
-    format = "NixOS $all";
-  };
-  programs.direnv.enable = true;
-  programs.direnv.silent = true;
-  programs.pay-respects.enable = true;
-  programs.pay-respects.alias = "fuck";
-  
-  programs.zsh = {
-    enable = true;
-    shellAliases = {
-      "nd" = "nix develop";
-      "rbe" = "sudo hx /home/jack/projects/dotfiles/nixos/configuration.nix";
-      "rbs" = "sudo nixos-rebuild switch";
-      "update-channel" = "sudo nix-channel --update";
-    };
-    shellInit = "eval \"$(pay-respects zsh --alias fuck)\"";
-    loginShellInit = "cd";
-    ohMyZsh = {
-      enable = true;
-      plugins = [
-        "zoxide"
-        "fzf"
-        "direnv"
-        "starship"
-      ];
-    };
-
-  };
-
-  environment.variables.EDITOR = "hx";
-
-  users.defaultUserShell = pkgs.zsh;
-
-  # This value determines the NixOS release from which the default settings for stateful data, like file locations and database versions on your 
-  # system were taken. It's perfectly fine and recommended to leave this value at the release version of the first install of this system. Before 
-  # changing this value read the documentation for this option (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "26.05"; # Did you read the comment?
-}
+# ╔══════════════════════════════════════════════════════════════╗
+# ║  This file has been replaced by a modular flake structure.  ║
+# ║  See: ./flake.nix  ./hosts/  ./modules/  ./homes/           ║
+# ║                                                              ║
+# ║  Build desktop:  nixos-rebuild switch --flake .#desktop      ║
+# ║  Build WSL:      nixos-rebuild switch --flake .#wsl          ║
+# ╚══════════════════════════════════════════════════════════════╝
+{ ... }: { imports = []; }
