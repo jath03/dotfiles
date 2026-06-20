@@ -45,6 +45,18 @@
     device = "/dev/disk/by-uuid/e9c64f5c-c9c0-4503-a5d2-d97f63626d12";
   }];
 
+  boot.kernelParams = [
+    "amdgpu.ppfeaturemask=0xffffffff"
+    "amdgpu.hw_i2c=1"
+    "amdgpu.deep_color=1"
+    "amdgpu.ngg=1"
+    "iommu=pt"
+  ];
+
+  # Microcode for AMD Zen 3
+  hardware.cpu.amd.updateMicrocode = true;
+  hardware.enableRedistributableFirmware = true;
+
   # Power management for Zen 3
   powerManagement.cpuFreqGovernor = lib.mkDefault "ondemand";
 }

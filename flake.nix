@@ -3,13 +3,9 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixos-generators = {
-      url = "github:nix-community/nixos-generators";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { self, nixpkgs, nixos-generators, ... }:
+  outputs = { self, nixpkgs, ... }:
     let
       system = "x86_64-linux";
       lib = nixpkgs.lib;
@@ -19,6 +15,7 @@
         inherit system;
         modules = [
           ./nixos/hosts/desktop/default.nix
+          ./nixos/hosts/desktop/hardware-configuration.nix
         ];
       };
 
@@ -31,20 +28,14 @@
       };
 
       # ---------- ISO installer (test the desktop config in a live env) ----------
-      iso = nixos-generators.nixosGenerate {
+      nixosConfigurations.iso = lib.nixosSystem {
         inherit system;
-        format = "iso";
         modules = [
           ./nixos/hosts/desktop/default.nix
 
           # ISO-specific tweaks
           ({ config, lib, pkgs, ... }: {
-            # Allow the live user to become root without password
-            users.users.nixos = {
-              isNormalUser = true;
-              extraGroups = [ "wheel" ];
-              initialHashedPassword = "";
-            };
+            users.users.jack.initialHashedPassword = "$y$j9T$bJL.cs7n1q07FQz3/v1g..$3WNURQCDN0kIgczOAlGTFM7NU5H99nf5QyHuA/R.sR.";
 
             # Include install tools in the live environment
             environment.systemPackages = with pkgs; [
@@ -53,5 +44,6 @@
           })
         ];
       };
+
     };
 }

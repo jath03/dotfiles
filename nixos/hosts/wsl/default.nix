@@ -16,23 +16,8 @@ in {
   wsl.enable = true;
   wsl.defaultUser = "jack";
 
-  # ------------------- Hostname (WSL inherits from Windows) -------------------
-  networking.hostName = "nixos-wsl";
-  networking.networkmanager.enable = false;
-
-  # WSL doesn't need these
-  services.openssh.enable = lib.mkForce false;
-
   # ------------------- Packages only for WSL -------------------
   environment.systemPackages = with pkgs; [
     unstable.claude-code
   ];
-
-  # WSL-specific aliases (override the common ones)
-  programs.zsh.shellAliases = {
-    nd = "nix develop";
-    rbe = "sudo hx /home/jack/projects/dotfiles/nixos/configuration.nix";
-    rbs = "sudo nixos-rebuild switch";
-    "update-channel" = "sudo nix-channel --update";
-  };
 }
